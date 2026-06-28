@@ -1,0 +1,335 @@
+@import "tailwindcss";
+
+/* ------------------------------------------------------------------ */
+/*  New Generation Academy — Design Tokens                            */
+/*  Identity: Navy (heritage) + Gold (excellence) + Ember (the flame) */
+/* ------------------------------------------------------------------ */
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  /* --- Brand: Navy scale (the shield / heritage) --- */
+  --navy-950: #050f1f;
+  --navy-900: #07182f;
+  --navy-800: #0a2647; /* primary brand */
+  --navy-700: #0f3463;
+  --navy-600: #16457e;
+  --navy-500: #1f5a9c;
+  --navy-400: #4a80bc;
+  --navy-300: #84a8d4;
+  --navy-200: #bcd1e8;
+  --navy-100: #e2ecf6;
+
+  /* --- Brand: Gold scale (excellence) --- */
+  --gold-700: #9c7a1f;
+  --gold-600: #b8922a;
+  --gold-500: #d4af37; /* accent brand */
+  --gold-400: #e0c259;
+  --gold-300: #ecd78d;
+  --gold-200: #f4e7bc;
+  --gold-100: #faf3dd;
+
+  /* --- Brand: Ember (the flame — innovation accent, used sparingly) --- */
+  --ember-600: #c75617;
+  --ember-500: #e8761b;
+  --ember-400: #f29a2b;
+
+  /* --- Warm-neutral foundation --- */
+  --paper: #f7f8fa;
+  --paper-deep: #eef1f5;
+  --white: #ffffff;
+  --ink-900: #0c1623; /* near-black, navy-tinted */
+  --ink-700: #283545;
+  --ink-500: #51606f;
+  --ink-400: #6c7a89;
+  --line: #e4e8ee;
+  --line-strong: #d2d8e0;
+
+  /* --- Semantic --- */
+  --success: #2e7d5b;
+  --warning: #c7851f;
+  --error: #b23b2e;
+
+  /* ---------------- Mapped semantic surface tokens ---------------- */
+  --background: var(--paper);
+  --surface: var(--white);
+  --card: var(--white);
+  --foreground: var(--ink-900);
+  --muted: var(--paper-deep);
+  --muted-foreground: var(--ink-500);
+  --border: var(--line);
+  --border-strong: var(--line-strong);
+  --input: var(--line);
+  --ring: var(--gold-500);
+
+  --primary: var(--navy-800);
+  --primary-deep: var(--navy-950);
+  --primary-foreground: #ffffff;
+
+  --accent: var(--gold-500);
+  --accent-strong: var(--gold-600);
+  --accent-foreground: var(--navy-900);
+
+  --secondary: var(--navy-600);
+  --secondary-foreground: #ffffff;
+
+  --ember: var(--ember-500);
+
+  /* --- Radius --- */
+  --radius-base: 0.625rem;
+
+  /* --- Shadows (restrained, not "AI huge") --- */
+  --shadow-xs: 0 1px 2px rgba(10, 38, 71, 0.06);
+  --shadow-sm: 0 2px 8px rgba(10, 38, 71, 0.06);
+  --shadow-md: 0 10px 30px -12px rgba(10, 38, 71, 0.18);
+  --shadow-lg: 0 24px 60px -20px rgba(7, 24, 47, 0.28);
+}
+
+.dark {
+  --background: #0a121f;
+  --surface: #111c2c;
+  --card: #131f31;
+  --foreground: #eef2f7;
+  --muted: #16243a;
+  --muted-foreground: #9aa9bc;
+  --border: #223349;
+  --border-strong: #2c4060;
+  --input: #223349;
+  --ring: var(--gold-400);
+
+  --primary: var(--navy-400);
+  --primary-deep: #000000;
+  --primary-foreground: #07182f;
+
+  --accent: var(--gold-400);
+  --accent-strong: var(--gold-300);
+  --accent-foreground: #0a1a2f;
+
+  --secondary: var(--navy-300);
+  --secondary-foreground: #07182f;
+}
+
+/* ------------------------------------------------------------------ */
+/*  Tailwind theme mapping                                            */
+/* ------------------------------------------------------------------ */
+@theme inline {
+  /* Surfaces */
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-card: var(--card);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  /* Brand */
+  --color-primary: var(--primary);
+  --color-primary-deep: var(--primary-deep);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-accent: var(--accent);
+  --color-accent-strong: var(--accent-strong);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-ember: var(--ember);
+
+  /* Full brand scales (for fine control) */
+  --color-navy-950: var(--navy-950);
+  --color-navy-900: var(--navy-900);
+  --color-navy-800: var(--navy-800);
+  --color-navy-700: var(--navy-700);
+  --color-navy-600: var(--navy-600);
+  --color-navy-500: var(--navy-500);
+  --color-navy-400: var(--navy-400);
+  --color-navy-300: var(--navy-300);
+  --color-navy-200: var(--navy-200);
+  --color-navy-100: var(--navy-100);
+  --color-gold-700: var(--gold-700);
+  --color-gold-600: var(--gold-600);
+  --color-gold-500: var(--gold-500);
+  --color-gold-400: var(--gold-400);
+  --color-gold-300: var(--gold-300);
+  --color-gold-200: var(--gold-200);
+  --color-gold-100: var(--gold-100);
+  --color-ember-600: var(--ember-600);
+  --color-ember-500: var(--ember-500);
+  --color-ember-400: var(--ember-400);
+
+  /* Semantic */
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-error: var(--error);
+
+  /* Typography */
+  --font-display: var(--font-jakarta);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+
+  /* Fluid type scale */
+  --text-overline: 0.75rem;
+  --text-overline--line-height: 1.2;
+  --text-overline--letter-spacing: 0.14em;
+  --text-display-xl: clamp(2.85rem, 1.6rem + 6.2vw, 6rem);
+  --text-display-xl--line-height: 0.98;
+  --text-display-xl--letter-spacing: -0.02em;
+  --text-display-lg: clamp(2.4rem, 1.4rem + 4.6vw, 4.5rem);
+  --text-display-lg--line-height: 1.02;
+  --text-display-lg--letter-spacing: -0.018em;
+  --text-display-md: clamp(2rem, 1.3rem + 3vw, 3.25rem);
+  --text-display-md--line-height: 1.06;
+  --text-display-md--letter-spacing: -0.015em;
+  --text-display-sm: clamp(1.6rem, 1.2rem + 1.8vw, 2.4rem);
+  --text-display-sm--line-height: 1.12;
+  --text-display-sm--letter-spacing: -0.01em;
+  --text-lead: clamp(1.125rem, 1rem + 0.5vw, 1.375rem);
+  --text-lead--line-height: 1.5;
+
+  /* Radii */
+  --radius-sm: calc(var(--radius-base) - 4px);
+  --radius-md: var(--radius-base);
+  --radius-lg: calc(var(--radius-base) + 6px);
+  --radius-xl: calc(var(--radius-base) + 14px);
+  --radius-2xl: calc(var(--radius-base) + 26px);
+
+  /* Shadows */
+  --shadow-xs: var(--shadow-xs);
+  --shadow-sm: var(--shadow-sm);
+  --shadow-md: var(--shadow-md);
+  --shadow-lg: var(--shadow-lg);
+
+  /* Container */
+  --breakpoint-3xl: 120rem;
+
+  /* Motion easing */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+/* ------------------------------------------------------------------ */
+/*  Base layer                                                        */
+/* ------------------------------------------------------------------ */
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    font-feature-settings: " cv11", "ss01";
+  }
+
+  ::selection {
+    background-color: var(--gold-300);
+    color: var(--navy-900);
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display), ui-sans-serif, system-ui, sans-serif;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+
+  /* Focus-visible ring, brand gold */
+  :focus-visible {
+    outline: 2px solid var(--color-ring);
+    outline-offset: 2px;
+    border-radius: 2px;
+  }
+
+  /* Lenis smooth scroll */
+  html.lenis,
+  html.lenis body {
+    height: auto;
+  }
+  .lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+  }
+  .lenis.lenis-stopped {
+    overflow: clip;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    ::before,
+    ::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/*  Reusable composition utilities                                    */
+/* ------------------------------------------------------------------ */
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+  .text-pretty {
+    text-wrap: pretty;
+  }
+
+  /* Editorial overline */
+  .overline {
+    font-family: var(--font-mono), ui-monospace, monospace;
+    font-size: var(--text-overline);
+    letter-spacing: var(--text-overline--letter-spacing);
+    text-transform: uppercase;
+    font-weight: 500;
+  }
+
+  /* Hairline rule used between editorial blocks */
+  .rule {
+    height: 1px;
+    background: linear-gradient(
+      to right,
+      var(--color-border-strong),
+      transparent
+    );
+  }
+
+  /* Subtle paper grain for hero/dark sections */
+  .grain::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.04;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' /%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  @keyframes marquee {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-50%);
+    }
+  }
+
+  /* Gold underline that draws in on hover */
+  .link-underline {
+    background-image: linear-gradient(var(--gold-500), var(--gold-500));
+    background-size: 0% 1.5px;
+    background-repeat: no-repeat;
+    background-position: left bottom;
+    transition: background-size 0.4s var(--ease-out-expo);
+  }
+  .link-underline:hover {
+    background-size: 100% 1.5px;
+  }
+}

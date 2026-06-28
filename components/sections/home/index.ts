@@ -1,0 +1,10 @@
+export { Hero } from "./hero";
+export { Statement } from "./statement";
+export { Stats } from "./stats";
+export { Why } from "./why";
+export { Cambridge } from "./cambridge";
+export { Innovation } from "./innovation";
+export { CampusLife } from "./campus-life";
+export { Testimonials } from "./testimonials";
+export { News } from "./news";
+export { Partners } from "./partners";
