@@ -5,9 +5,9 @@ import { Reveal } from "@/components/motion/reveal";
 import { whyFeatures } from "@/content/home";
 
 const whyImages = [
-  { src: "/images/lab-main.jpg", label: "In the classroom" },
-  { src: "/images/assets/asset7.jpeg", label: "Making ideas" },
-  { src: "/images/auditorium.jpg", label: "Our community" },
+  { src: "/images/assets/asset9.jpg", label: "In the classroom" },
+  { src: "/images/assets/asset3.jpg", label: "In the lab" },
+  { src: "/images/assets/asset5.jpg", label: "Our community" },
 ];
 
 export function Why() {
@@ -47,7 +47,6 @@ export function Why() {
                 <ImagePlate
                   ratio="landscape"
                   seed={i}
-                  parallax
                   src={whyImages[i]?.src}
                   alt={whyImages[i]?.label}
                   label={whyImages[i]?.label}

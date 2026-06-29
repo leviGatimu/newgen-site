@@ -1,7 +1,7 @@
 "use client";
 
 import { AnimatePresence, motion } from "framer-motion";
-import { ChevronDown, X } from "lucide-react";
+import { ArrowUpRight, ChevronDown, X } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { mainNav } from "@/config/navigation";
@@ -91,10 +91,15 @@ export function MobileNav({
                                     <Link
                                       key={link.href}
                                       href={link.href}
+                                      target={link.external ? "_blank" : undefined}
+                                      rel={link.external ? "noreferrer" : undefined}
                                       onClick={onClose}
-                                      className="rounded-lg px-6 py-2 text-sm text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+                                      className="flex items-center gap-1.5 rounded-lg px-6 py-2 text-sm text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
                                     >
                                       {link.label}
+                                      {link.external && (
+                                        <ArrowUpRight className="size-3.5 text-accent-strong" />
+                                      )}
                                     </Link>
                                   ))}
                                 </div>

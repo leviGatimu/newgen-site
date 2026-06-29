@@ -1,30 +1,21 @@
 import Link from "next/link";
-import { Flame } from "lucide-react";
 import { Section, Container } from "@/components/brand/section";
 import { Overline } from "@/components/brand/overline";
 import { ImagePlate } from "@/components/brand/image-plate";
-import { Reveal, RevealChild } from "@/components/motion/reveal";
+import { Reveal } from "@/components/motion/reveal";
 import { Button } from "@/components/ui/button";
 
-const milestones = [
-  {
-    no: "01",
-    kicker: "Artificial Intelligence",
-    title: "Africa's first IOAI hub",
-    body: "We host the International Olympiad in AI alongside UNESCO and Rwanda's Ministry of ICT — putting our students on a global stage.",
-  },
-  {
-    no: "02",
-    kicker: "Robotics",
-    title: "Robotics 4 Youth ambassador",
-    body: "Appointed by the Government of Rwanda to champion the national robotics programme for young people across the country.",
-  },
-  {
-    no: "03",
-    kicker: "Making",
-    title: "On-campus maker lab",
-    body: "A robotic maker laboratory built with the Ministry of ICT & Innovation and GIZ, where ideas become working prototypes.",
-  },
+const gallery = [
+  { src: "/images/nga/event-robotics.png", label: "In the innovation lab", span: "lg:col-span-2 lg:row-span-2" },
+  { src: "/images/assets/asset6.jpg", label: "Electronics", span: "" },
+  { src: "/images/assets/asset16.png", label: "Robotics teams", span: "" },
+  { src: "/images/assets/asset8.jpeg", label: "Showcasing projects", span: "lg:col-span-2" },
+];
+
+const highlights = [
+  { title: "Africa's first IOAI hub", body: "Hosting the International Olympiad in AI with UNESCO & the Ministry of ICT." },
+  { title: "Robotics 4 Youth ambassador", body: "Championing the Government of Rwanda's national robotics programme." },
+  { title: "On-campus maker lab", body: "A robotic maker laboratory built with the Ministry of ICT & GIZ." },
 ];
 
 export function Innovation() {
@@ -32,10 +23,10 @@ export function Innovation() {
     <Section tone="deep" className="grain overflow-hidden">
       <div
         aria-hidden
-        className="pointer-events-none absolute -left-40 top-10 size-[40rem] rounded-full opacity-30 blur-3xl"
+        className="pointer-events-none absolute left-0 top-0 h-64 w-full opacity-50"
         style={{
           background:
-            "radial-gradient(circle, rgba(232,118,27,0.55), rgba(212,175,55,0.15) 45%, transparent 70%)",
+            "radial-gradient(60% 100% at 15% 0%, rgba(232,118,27,0.28), transparent 70%)",
         }}
       />
       <Container className="relative">
@@ -59,59 +50,41 @@ export function Innovation() {
           </Reveal>
         </div>
 
-        {/* Big feature image */}
-        <Reveal className="relative mt-14 overflow-hidden rounded-[1.75rem] ring-1 ring-white/10">
-          <div className="relative h-[20rem] sm:h-[26rem] lg:h-[32rem]">
-            <ImagePlate
-              ratio="auto"
-              src="/images/assets/asset7.jpeg"
-              alt="An NGA student presenting an innovation project"
-              parallax
-              rounded={false}
-              className="h-full"
-              sizes="(max-width: 1024px) 100vw, 1200px"
-            />
-            <div
-              aria-hidden
-              className="absolute inset-0 bg-gradient-to-t from-navy-950 via-navy-950/35 to-transparent"
-            />
-          </div>
-          {/* Floating badge */}
-          <div className="absolute bottom-6 left-6 flex items-center gap-3.5 rounded-2xl border border-white/15 bg-navy-950/70 p-4 pr-6 backdrop-blur-md sm:bottom-8 sm:left-8">
-            <span className="grid size-11 place-items-center rounded-xl bg-gold-500 text-navy-900">
-              <Flame className="size-5" />
-            </span>
-            <span className="flex flex-col leading-tight">
-              <span className="font-display text-lg font-bold text-white">
-                Africa&rsquo;s first
-              </span>
-              <span className="text-xs text-white/70">
-                International Olympiad in AI hub
-              </span>
-            </span>
-          </div>
-        </Reveal>
-
-        {/* Milestone cards */}
-        <Reveal stagger className="mt-6 grid gap-5 md:grid-cols-3">
-          {milestones.map((m) => (
-            <RevealChild
-              key={m.no}
-              className="group flex flex-col gap-4 rounded-2xl border border-white/10 bg-white/[0.04] p-7 transition-colors hover:bg-white/[0.07]"
-            >
-              <div className="flex items-center justify-between">
-                <span className="overline text-gold-400">{m.kicker}</span>
-                <span className="font-mono text-sm text-white/35">{m.no}</span>
-              </div>
-              <h3 className="font-display text-xl font-bold leading-snug text-white">
-                {m.title}
-              </h3>
-              <p className="text-sm text-pretty text-white/60">{m.body}</p>
-            </RevealChild>
+        {/* Project gallery — varied real moments */}
+        <Reveal className="mt-14 grid grid-cols-2 gap-4 lg:grid-cols-4 lg:grid-rows-2">
+          {gallery.map((g) => (
+            <div key={g.src} className={g.span}>
+              <ImagePlate
+                ratio="auto"
+                src={g.src}
+                alt={g.label}
+                label={g.label}
+                rounded
+                className="h-44 ring-1 ring-white/10 sm:h-56 lg:h-full lg:min-h-[14rem]"
+              />
+            </div>
           ))}
         </Reveal>
 
-        <p className="mt-10 text-center text-sm text-white/45">
+        {/* Highlights — editorial, not boxed cards */}
+        <Reveal className="mt-14 grid gap-y-10 border-t border-white/12 pt-10 md:grid-cols-3 md:gap-x-12">
+          {highlights.map((h, i) => (
+            <div
+              key={h.title}
+              className={i !== 0 ? "md:border-l md:border-white/12 md:pl-12" : ""}
+            >
+              <span className="font-display text-4xl font-bold text-gold-400">
+                {String(i + 1).padStart(2, "0")}
+              </span>
+              <h3 className="mt-3 font-display text-xl font-bold text-white">
+                {h.title}
+              </h3>
+              <p className="mt-2 text-sm text-pretty text-white/60">{h.body}</p>
+            </div>
+          ))}
+        </Reveal>
+
+        <p className="mt-12 text-sm text-white/40">
           In partnership with the Ministry of ICT &amp; Innovation · GIZ ·
           UNESCO · Rwanda Coding Academy
         </p>

@@ -145,34 +145,34 @@ export const leadership: Person[] = [
 
 export const news: NewsItem[] = [
   {
+    title: "New Generation Academy launches Rwanda's first private coding program",
+    category: "Coding Academy",
+    excerpt:
+      "NGA opens what it calls Rwanda's first private-school coding program — specialised training in software programming and embedded systems for high-achieving secondary students.",
+    date: "February 27, 2026",
+    href: "https://www.topafricanews.com/2026/02/27/new-generation-academy-launches-rwandas-first-private-coding-program/",
+    image: "/images/blog/blog1.png",
+    readingTime: "Top Africa News",
+  },
+  {
+    title: "Rwanda's first private coding academy opens applications for students",
+    category: "Admissions",
+    excerpt:
+      "NGA becomes the first in the country officially accredited to teach software programming and embedded systems as a trade — and is now accepting applications.",
+    date: "October 6, 2025",
+    href: "https://www.newtimes.co.rw/article/30266/news/featured/rwandas-first-private-coding-academy-opens-applications-for-students",
+    image: "/images/blog/blog4.jpg",
+    readingTime: "The New Times",
+  },
+  {
     title: "Kigali's New Generation Academy leads AI education, gears up for global competition",
     category: "Artificial Intelligence",
     excerpt:
-      "NGA hosted the International Olympiad in AI, UNESCO and Rwanda's Ministry of ICT to mark Rwanda as Africa's first IOAI hub — students showcased robotics, drones and traffic-management systems.",
-    date: "December 12, 2025",
-    href: "https://nga.ac.rw/event_details.php?id=4",
-    image: "/images/auditorium.jpg",
-    readingTime: "4 min read",
-  },
-  {
-    title: "NGA becomes ambassador of the Rwandan Government's Robotics 4 Youth programme",
-    category: "Robotics",
-    excerpt:
-      "NGA signed an MoU with the Ministry of ICT & Innovation and GIZ to build a robotic maker laboratory on campus, anchoring the national robotics initiative.",
-    date: "December 10, 2025",
-    href: "https://nga.ac.rw/event_details.php?id=3",
-    image: "/images/lab-small.jpg",
-    readingTime: "3 min read",
-  },
-  {
-    title: "Rwanda's IT revolution: a driving force for sustainable economic development",
-    category: "Perspective",
-    excerpt:
-      "A reflection on how Rwanda's investment in technology is shaping sustainable growth — and the role schools play in preparing the talent to power it.",
-    date: "December 12, 2025",
-    href: "https://nga.ac.rw/event_details.php?id=6",
-    image: "/images/news-1.jpg",
-    readingTime: "3 min read",
+      "NGA hosted a delegation from UNESCO, Bulgaria and Rwanda's Ministry of ICT — demonstrating its leadership in AI education and preparation for international competition.",
+    date: "November 20, 2024",
+    href: "https://www.newtimes.co.rw/article/21974/news/featured/kigalis-new-generation-academy-leads-ai-education-gears-up-for-global-competition",
+    image: "/images/blog/blog2.jpg",
+    readingTime: "The New Times",
   },
 ];
 
@@ -180,17 +180,37 @@ export const blog: NewsItem[] = [
   {
     title: "Why we teach coding alongside reading and writing",
     category: "Perspective",
-    excerpt: "A note from our Director of Innovation on literacy for the next generation.",
+    excerpt: "A note from our team on what digital literacy means for the next generation of Rwandan learners.",
     date: "June 3, 2026",
     href: "/news/blog",
+    image: "/images/blog/blog2.jpg",
     readingTime: "6 min read",
   },
   {
-    title: "Inside a Cambridge science lesson at NGA",
-    category: "Academics",
-    excerpt: "How inquiry-led teaching turns the curriculum into curiosity.",
+    title: "Inside the robotics lab: building robots that think",
+    category: "Innovation",
+    excerpt: "How our students go from first principles to a working, programmable robot in a single term.",
     date: "May 20, 2026",
     href: "/news/blog",
+    image: "/images/blog/blog1.png",
+    readingTime: "5 min read",
+  },
+  {
+    title: "From the maker lab to the competition floor",
+    category: "Robotics",
+    excerpt: "What it takes to prepare a student team for national and international robotics competitions.",
+    date: "May 6, 2026",
+    href: "/news/blog",
+    image: "/images/blog/blog4.jpg",
+    readingTime: "4 min read",
+  },
+  {
+    title: "Drones, sensors and the future of learning",
+    category: "Innovation",
+    excerpt: "Why hands-on work with real hardware changes how young people see what they're capable of.",
+    date: "April 22, 2026",
+    href: "/news/blog",
+    image: "/images/blog/blog3.jpg",
     readingTime: "5 min read",
   },
 ];

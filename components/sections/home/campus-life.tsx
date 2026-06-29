@@ -27,7 +27,6 @@ export function CampusLife() {
             <ImagePlate
               ratio="auto"
               seed={0}
-              parallax
               src="/images/nga/photo-1.jpg"
               alt="NGA early years students on a school trip"
               label="Early years"
@@ -40,18 +39,18 @@ export function CampusLife() {
             <ImagePlate
               ratio="auto"
               seed={1}
-              src="/images/auditorium.jpg"
-              alt="Whole-school assembly"
-              label="Assembly"
+              src="/images/assets/asset15.jpg"
+              alt="Primary students in class"
+              label="Primary"
               className="h-56 sm:h-64 lg:h-[18rem]"
             />
             <div className="grid grid-cols-2 gap-4 sm:gap-5">
               <ImagePlate
                 ratio="auto"
                 seed={5}
-                src="/images/assets/asset16.png"
-                alt="An NGA student team"
-                label="Teams"
+                src="/images/assets/asset2.jpg"
+                alt="An NGA workshop session"
+                label="Workshops"
                 className="h-44 sm:h-52 lg:h-[18rem]"
               />
               <ImagePlate

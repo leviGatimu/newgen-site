@@ -2,6 +2,8 @@ export type NavLink = {
   label: string;
   href: string;
   description?: string;
+  /** Opens in a new tab (e.g. the separate Coding Academy site). */
+  external?: boolean;
 };
 
 export type NavColumn = {
@@ -12,6 +14,8 @@ export type NavColumn = {
 export type NavItem = {
   label: string;
   href: string;
+  /** Opens in a new tab (e.g. the separate Coding Academy site). */
+  external?: boolean;
   /** When present, the item opens a mega-menu instead of navigating directly. */
   columns?: NavColumn[];
   featured?: {
@@ -78,6 +82,11 @@ export const mainNav: NavItem[] = [
           { label: "Learning Philosophy", href: "/academics/philosophy" },
           { label: "Assessment", href: "/academics/assessment" },
           { label: "Academic Calendar", href: "/academics/calendar" },
+          {
+            label: "Coding Academy",
+            href: "https://coding.nga.ac.rw",
+            external: true,
+          },
         ],
       },
     ],

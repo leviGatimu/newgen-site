@@ -22,9 +22,8 @@ export function Cambridge() {
             <ImagePlate
               ratio="portrait"
               seed={2}
-              parallax
-              src="/images/assets/asset11.jpg"
-              alt="A student learning at New Generation Academy"
+              src="/images/assets/asset10.jpeg"
+              alt="A student presenting their work at New Generation Academy"
               label="In the classroom"
             />
             {/* Floating curriculum chip */}

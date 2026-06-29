@@ -13,9 +13,12 @@ type NewsCardProps = {
 };
 
 export function NewsCard({ item, featured = false, seed = 0, className }: NewsCardProps) {
+  const external = item.href.startsWith("http");
   return (
     <Link
       href={item.href}
+      target={external ? "_blank" : undefined}
+      rel={external ? "noreferrer" : undefined}
       className={cn(
         "group flex flex-col gap-5 outline-none",
         featured && "lg:gap-7",
@@ -34,10 +37,18 @@ export function NewsCard({ item, featured = false, seed = 0, className }: NewsCa
         </div>
       </div>
       <div className="flex flex-col gap-3">
-        <div className="flex items-center gap-3 text-muted-foreground">
+        <div className="flex flex-wrap items-center gap-3 text-muted-foreground">
           <span className="overline text-accent-strong">{item.category}</span>
           <span aria-hidden className="h-1 w-1 rounded-full bg-border-strong" />
           <span className="text-xs">{item.date}</span>
+          {item.readingTime && (
+            <>
+              <span aria-hidden className="h-1 w-1 rounded-full bg-border-strong" />
+              <span className="text-xs font-medium text-foreground/70">
+                {item.readingTime}
+              </span>
+            </>
+          )}
         </div>
         <h3
           className={cn(
@@ -49,7 +60,7 @@ export function NewsCard({ item, featured = false, seed = 0, className }: NewsCa
         </h3>
         <p className="text-pretty text-muted-foreground">{item.excerpt}</p>
         <span className="mt-1 inline-flex items-center gap-1.5 text-sm font-medium text-primary">
-          Read story
+          {external ? "Read in the press" : "Read story"}
           <ArrowUpRight className="size-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
         </span>
       </div>

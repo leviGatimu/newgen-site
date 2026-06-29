@@ -12,8 +12,9 @@ export function News() {
     <Section tone="muted">
       <Container width="wide">
         <SectionHeader
-          overline="Latest news"
-          title="From the newsroom"
+          overline="In the press"
+          title="NGA in the headlines"
+          description="What Rwanda's leading publications are saying about New Generation Academy."
           aside={
             <Button asChild variant="outline" withArrow>
               <Link href="/news">All news</Link>

@@ -1,7 +1,7 @@
 "use client";
 
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import Link from "next/link";
 import type { NavItem } from "@/config/navigation";
 import { ImagePlate } from "@/components/brand/image-plate";
@@ -37,10 +37,23 @@ export function MegaMenuPanel({
                       <li key={link.href}>
                         <Link
                           href={link.href}
-                          className="group/link flex items-center justify-between rounded-lg px-3 py-2 text-sm font-medium text-foreground transition-colors hover:bg-muted"
+                          target={link.external ? "_blank" : undefined}
+                          rel={link.external ? "noreferrer" : undefined}
+                          className="group/link flex items-center justify-between gap-2 rounded-lg px-3 py-2 text-sm font-medium text-foreground transition-colors hover:bg-muted"
                         >
-                          {link.label}
-                          <ArrowRight className="size-3.5 -translate-x-1 opacity-0 transition-all group-hover/link:translate-x-0 group-hover/link:opacity-100 text-accent-strong" />
+                          <span className="inline-flex items-center gap-1.5">
+                            {link.label}
+                            {link.external && (
+                              <span className="rounded bg-gold-100 px-1.5 py-0.5 text-[0.6rem] font-semibold uppercase tracking-wide text-gold-700">
+                                New
+                              </span>
+                            )}
+                          </span>
+                          {link.external ? (
+                            <ArrowUpRight className="size-3.5 text-accent-strong opacity-60 transition-opacity group-hover/link:opacity-100" />
+                          ) : (
+                            <ArrowRight className="size-3.5 -translate-x-1 text-accent-strong opacity-0 transition-all group-hover/link:translate-x-0 group-hover/link:opacity-100" />
+                          )}
                         </Link>
                       </li>
                     ))}
