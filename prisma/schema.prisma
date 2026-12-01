@@ -1,0 +1,357 @@
+// New Generation Academy — data model.
+//
+// The public site reads published content from here through `lib/data/*`.
+// Pages are prerendered static; admin writes call `revalidatePath` on the
+// public routes they affect, so changes appear without a redeploy.
+
+generator client {
+  provider = "prisma-client"
+  output   = "../lib/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// ---------------------------------------------------------------- auth ----
+
+enum AdminRole {
+  /// Full access, including managing other admins.
+  OWNER
+  /// Manages content, cannot manage admins.
+  EDITOR
+}
+
+model AdminUser {
+  id           String    @id @default(cuid())
+  email        String    @unique
+  name         String
+  passwordHash String
+  role         AdminRole @default(EDITOR)
+  isActive     Boolean   @default(true)
+  lastLoginAt  DateTime?
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+
+  sessions Session[]
+  posts    Post[]
+  media    Media[]
+  activity ActivityLog[]
+
+  @@map("admin_users")
+}
+
+model Session {
+  id String @id @default(cuid())
+
+  /// SHA-256 of the opaque cookie token. The raw token only ever exists in the
+  /// user's cookie, so a database leak cannot be replayed as a live session.
+  tokenHash String   @unique
+  userId    String
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+  userAgent String?
+  ip        String?
+
+  user AdminUser @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([expiresAt])
+  @@map("sessions")
+}
+
+// ------------------------------------------------------------- content ----
+
+enum PublishStatus {
+  DRAFT
+  PUBLISHED
+}
+
+enum PostType {
+  /// Outside coverage — links out to the publication.
+  NEWS
+  /// Written in-house, lives on this site.
+  BLOG
+}
+
+model Post {
+  id     String        @id @default(cuid())
+  type   PostType      @default(BLOG)
+  status PublishStatus @default(DRAFT)
+
+  slug        String  @unique
+  title       String
+  category    String
+  excerpt     String
+  body        String?
+  imageUrl    String?
+  readingTime String?
+
+  /// Set for NEWS items that point at the original publication.
+  externalUrl String?
+
+  publishedAt DateTime?
+  authorId    String?
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  author AdminUser? @relation(fields: [authorId], references: [id], onDelete: SetNull)
+
+  @@index([type, status, publishedAt])
+  @@map("posts")
+}
+
+model Event {
+  id     String        @id @default(cuid())
+  status PublishStatus @default(DRAFT)
+
+  slug        String    @unique
+  title       String
+  description String?
+  category    String
+  location    String
+  startsAt    DateTime
+  endsAt      DateTime?
+  /// Optional destination when the card is clicked (e.g. /admissions/visit).
+  linkUrl     String?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([status, startsAt])
+  @@map("events")
+}
+
+model Announcement {
+  id     String        @id @default(cuid())
+  status PublishStatus @default(DRAFT)
+
+  title    String
+  body     String
+  category String  @default("Notice")
+  linkUrl  String?
+  pinned   Boolean @default(false)
+
+  publishedAt DateTime?
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  @@index([status, pinned, publishedAt])
+  @@map("announcements")
+}
+
+enum PersonType {
+  LEADERSHIP
+  FACULTY
+}
+
+model Person {
+  id   String     @id @default(cuid())
+  type PersonType
+
+  name      String
+  role      String
+  /// Leadership team heading, or the faculty department.
+  group     String  @default("")
+  bio       String?
+  imageUrl  String?
+  /// Shown as the featured founder card on /about/leadership.
+  featured  Boolean @default(false)
+  sortOrder Int     @default(0)
+  isActive  Boolean @default(true)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([type, sortOrder])
+  @@map("people")
+}
+
+model Testimonial {
+  id        String   @id @default(cuid())
+  quote     String
+  name      String
+  role      String
+  imageUrl  String?
+  sortOrder Int      @default(0)
+  isActive  Boolean  @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@map("testimonials")
+}
+
+model Partner {
+  id         String   @id @default(cuid())
+  name       String
+  logoUrl    String?
+  websiteUrl String?
+  sortOrder  Int      @default(0)
+  isActive   Boolean  @default(true)
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  @@map("partners")
+}
+
+// ------------------------------------------------------- inbound forms ----
+// Written by the public site later; the admin only ever reads and triages.
+
+enum MessageStatus {
+  NEW
+  READ
+  ARCHIVED
+}
+
+model ContactMessage {
+  id      String        @id @default(cuid())
+  status  MessageStatus @default(NEW)
+  name    String
+  email   String
+  phone   String?
+  subject String?
+  message String
+  /// Staff-only triage note. Never shown to the sender.
+  note    String?
+  /// HMAC of the sender's IP — enough to rate-limit, without storing the IP.
+  ipHash  String?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([status, createdAt])
+  @@index([ipHash, createdAt])
+  @@map("contact_messages")
+}
+
+enum ApplicationStatus {
+  NEW
+  IN_REVIEW
+  ACCEPTED
+  WAITLISTED
+  REJECTED
+}
+
+model Application {
+  id     String            @id @default(cuid())
+  status ApplicationStatus @default(NEW)
+
+  studentName   String
+  dateOfBirth   DateTime?
+  /// Year group or programme applied for, e.g. "Year 7" or "Coding Academy".
+  yearGroup     String
+  currentSchool String?
+
+  parentName  String
+  parentEmail String
+  parentPhone String
+
+  /// What the family wrote on the form.
+  notes String?
+  /// Staff-only assessment notes.
+  staffNote String?
+  /// HMAC of the submitter's IP — rate limiting only.
+  ipHash    String?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([status, createdAt])
+  @@index([ipHash, createdAt])
+  @@map("applications")
+}
+
+// ---------------------------------------------------------- careers ----
+
+enum JobStatus {
+  OPEN
+  CLOSED
+}
+
+model Job {
+  id       String    @id @default(cuid())
+  status   JobStatus @default(OPEN)
+  title    String
+  type     String    @default("Full-time")
+  location String    @default("Rugando, Kigali")
+  summary  String
+  /// Optional longer description: responsibilities, requirements.
+  details  String?
+  sortOrder Int      @default(0)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([status, sortOrder])
+  @@map("jobs")
+}
+
+// ------------------------------------------------------------- media ----
+
+/// Uploaded images. Stored in Postgres (resized to WebP on upload) so the
+/// site needs no second storage service; served from /media/<id> with an
+/// immutable cache header so the CDN absorbs the traffic. Isolated behind
+/// lib/media.ts — moving to blob storage later only changes that module.
+model Media {
+  id         String   @id @default(cuid())
+  filename   String
+  mimeType   String
+  width      Int
+  height     Int
+  size       Int
+  alt        String   @default("")
+  data       Bytes
+  uploadedById String?
+  createdAt  DateTime @default(now())
+
+  uploadedBy AdminUser? @relation(fields: [uploadedById], references: [id], onDelete: SetNull)
+
+  @@index([createdAt])
+  @@map("media")
+}
+
+// ---------------------------------------------------------- settings ----
+
+/// Single-row table (id is always 1): the school's public contact details and
+/// site-wide switches, editable without a deploy.
+model SiteSettings {
+  id Int @id @default(1)
+
+  email   String
+  phone   String
+  address String
+
+  instagramUrl String?
+  facebookUrl  String?
+  linkedinUrl  String?
+  youtubeUrl   String?
+
+  /// Small badge shown on CTAs, e.g. "Admissions open · 2026".
+  admissionsBanner String  @default("Admissions open · 2026")
+  admissionsOpen   Boolean @default(true)
+  /// Where new applications and messages are emailed in future; shown in admin.
+  notifyEmail      String?
+
+  updatedAt DateTime @updatedAt
+
+  @@map("site_settings")
+}
+
+// ---------------------------------------------------------- activity ----
+
+model ActivityLog {
+  id       String   @id @default(cuid())
+  userId   String?
+  /// "created" | "updated" | "deleted" | ...
+  action   String
+  /// "post" | "event" | ...
+  entity   String
+  entityId String?
+  summary  String
+  createdAt DateTime @default(now())
+
+  user AdminUser? @relation(fields: [userId], references: [id], onDelete: SetNull)
+
+  @@index([createdAt])
+  @@map("activity_log")
+}

@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Mail, MapPin, Phone } from "lucide-react";
-import { siteConfig } from "@/config/site";
+import { getSettings } from "@/lib/data/public";
 import { Section, Container } from "./section";
 import { Reveal } from "@/components/motion/reveal";
 import { Overline } from "./overline";
@@ -15,13 +15,15 @@ type CTASectionProps = {
 };
 
 /** Closing call-to-action — split layout with a real admissions panel. */
-export function CTASection({
-  overline = "Admissions open · 2026",
+export async function CTASection({
+  overline,
   title,
   description,
   primary = { label: "Apply to NGA", href: "/admissions/apply" },
   secondary = { label: "Book a campus visit", href: "/admissions/visit" },
 }: CTASectionProps) {
+  const settings = await getSettings();
+  overline ??= settings.admissionsBanner;
   return (
     <Section tone="deep" className="grain overflow-hidden">
       {/* Ember glow — the flame */}
@@ -70,18 +72,18 @@ export function CTASection({
               <ul className="mt-8 flex flex-col gap-3 border-t border-white/10 pt-6 text-sm text-white/70">
                 <li className="flex items-center gap-3">
                   <MapPin className="size-4 shrink-0 text-gold-400" aria-hidden />
-                  {siteConfig.location.address}
+                  {settings.address}
                 </li>
                 <li className="flex items-center gap-3">
                   <Phone className="size-4 shrink-0 text-gold-400" aria-hidden />
-                  <a href={`tel:${siteConfig.contact.phone}`} className="link-underline">
-                    {siteConfig.contact.phone}
+                  <a href={`tel:${settings.phone}`} className="link-underline">
+                    {settings.phone}
                   </a>
                 </li>
                 <li className="flex items-center gap-3">
                   <Mail className="size-4 shrink-0 text-gold-400" aria-hidden />
-                  <a href={`mailto:${siteConfig.contact.email}`} className="link-underline">
-                    {siteConfig.contact.email}
+                  <a href={`mailto:${settings.email}`} className="link-underline">
+                    {settings.email}
                   </a>
                 </li>
               </ul>

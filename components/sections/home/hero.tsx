@@ -1,10 +1,10 @@
 "use client";
 
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, motion, useInView } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { EASE_OUT_EXPO } from "@/components/motion/variants";
 
@@ -16,12 +16,18 @@ const backgrounds = [
   "/images/assets/asset7.jpeg",
   "/images/nga/secondary.jpg",
   "/images/auditorium.jpg",
+  "/images/showcase/school-community.jpg",
 ];
 
 const chips = ["Cambridge curriculum", "Christ-centred values", "STEM · AI · Robotics"];
 const headline = ["Where the next", "generation", "begins."];
 
 export function Hero() {
+  const sectionRef = useRef<HTMLElement>(null);
+  // Once the hero is scrolled past there is nothing to see, but the slide
+  // timer and its full-viewport Ken Burns transform would otherwise keep
+  // running for the whole page. Stop rotating while it's off screen.
+  const inView = useInView(sectionRef, { amount: 0.15 });
   const [active, setActive] = useState(0);
   const next = useCallback(
     () => setActive((i) => (i + 1) % backgrounds.length),
@@ -29,12 +35,16 @@ export function Hero() {
   );
 
   useEffect(() => {
+    if (!inView) return;
     const t = setTimeout(next, SLIDE_MS);
     return () => clearTimeout(t);
-  }, [active, next]);
+  }, [active, next, inView]);
 
   return (
-    <section className="relative isolate flex min-h-[100svh] flex-col justify-end overflow-hidden bg-navy-950 text-white">
+    <section
+      ref={sectionRef}
+      className="relative isolate flex min-h-[100svh] flex-col justify-end overflow-hidden bg-navy-950 text-white"
+    >
       {/* Rotating backgrounds */}
       <AnimatePresence>
         <motion.div
@@ -49,7 +59,9 @@ export function Hero() {
             src={backgrounds[active]}
             alt=""
             fill
-            priority
+            // Only the first slide is LCP. Marking all five `priority` emits
+            // a preload for each rotation and fights the critical path.
+            priority={active === 0}
             sizes="100vw"
             className="object-cover"
           />
@@ -133,9 +145,11 @@ export function Hero() {
             {active === i && (
               <motion.span
                 key={active}
-                className="block h-full bg-gold-400"
-                initial={{ width: "0%" }}
-                animate={{ width: "100%" }}
+                // scaleX, not width: animating width relayouts the page on
+                // every frame for the entire life of the carousel.
+                className="block h-full w-full origin-left bg-gold-400"
+                initial={{ scaleX: 0 }}
+                animate={{ scaleX: 1 }}
                 transition={{ duration: SLIDE_MS / 1000, ease: "linear" }}
               />
             )}

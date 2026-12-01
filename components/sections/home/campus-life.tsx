@@ -39,18 +39,18 @@ export function CampusLife() {
             <ImagePlate
               ratio="auto"
               seed={1}
-              src="/images/assets/asset15.jpg"
-              alt="Primary students in class"
-              label="Primary"
+              src="/images/showcase/school-community.jpg"
+              alt="NGA pupils gathered with the school community outside the school"
+              label="Our community"
               className="h-56 sm:h-64 lg:h-[18rem]"
             />
             <div className="grid grid-cols-2 gap-4 sm:gap-5">
               <ImagePlate
                 ratio="auto"
                 seed={5}
-                src="/images/assets/asset2.jpg"
-                alt="An NGA workshop session"
-                label="Workshops"
+                src="/images/showcase/drone-team.jpg"
+                alt="NGA students presenting their drone project"
+                label="Showcase day"
                 className="h-44 sm:h-52 lg:h-[18rem]"
               />
               <ImagePlate

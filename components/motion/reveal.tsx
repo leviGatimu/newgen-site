@@ -4,7 +4,7 @@ import { motion, type HTMLMotionProps } from "framer-motion";
 import { fadeRise, staggerChild, staggerParent } from "./variants";
 
 /** Motion HTML tags we allow as the reveal wrapper. */
-type MotionTagName = "div" | "section" | "ul" | "li" | "span" | "article";
+type MotionTagName = "div" | "section" | "ul" | "ol" | "li" | "span" | "article";
 
 type RevealProps = HTMLMotionProps<"div"> & {
   as?: MotionTagName;

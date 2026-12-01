@@ -77,14 +77,7 @@ export const journey: TimelineStep[] = [
     ages: "Ages 14–16",
     title: "IGCSE excellence",
     description:
-      "A focused IGCSE programme sharpens academic mastery and prepares students for the world's leading universities.",
-  },
-  {
-    stage: "Advanced",
-    ages: "Ages 16–18",
-    title: "Launching leaders",
-    description:
-      "A-Levels, capstone innovation projects and university guidance set graduates on the path to global impact.",
+      "A focused IGCSE programme sharpens academic mastery — and opens the door to specialist pathways such as the NGA Coding Academy.",
   },
 ];
 

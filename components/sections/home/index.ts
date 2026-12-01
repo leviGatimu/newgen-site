@@ -4,6 +4,7 @@ export { Stats } from "./stats";
 export { Why } from "./why";
 export { Cambridge } from "./cambridge";
 export { Innovation } from "./innovation";
+export { CodingAcademy } from "./coding-academy";
 export { CampusLife } from "./campus-life";
 export { Testimonials } from "./testimonials";
 export { News } from "./news";

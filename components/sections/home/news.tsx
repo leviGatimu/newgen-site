@@ -4,10 +4,11 @@ import { SectionHeader } from "@/components/brand/section-header";
 import { NewsCard } from "@/components/brand/news-card";
 import { Reveal } from "@/components/motion/reveal";
 import { Button } from "@/components/ui/button";
-import { news } from "@/content/home";
+import { getPress } from "@/lib/data/public";
 
-export function News() {
-  const [lead, ...rest] = news;
+export async function News() {
+  const [lead, ...rest] = await getPress(3);
+  if (!lead) return null;
   return (
     <Section tone="muted">
       <Container width="wide">

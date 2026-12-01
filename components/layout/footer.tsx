@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Mail, MapPin, Phone } from "lucide-react";
 import { footerNav } from "@/config/navigation";
 import { siteConfig } from "@/config/site";
+import { getSettings } from "@/lib/data/public";
 import { Container } from "@/components/brand/section";
 import { Logo } from "./logo";
 import {
@@ -11,14 +12,15 @@ import {
   YoutubeIcon,
 } from "./social-icons";
 
-const socials = [
-  { Icon: InstagramIcon, href: siteConfig.social.instagram, label: "Instagram" },
-  { Icon: FacebookIcon, href: siteConfig.social.facebook, label: "Facebook" },
-  { Icon: LinkedinIcon, href: siteConfig.social.linkedin, label: "LinkedIn" },
-  { Icon: YoutubeIcon, href: siteConfig.social.youtube, label: "YouTube" },
-];
-
-export function Footer() {
+export async function Footer() {
+  const settings = await getSettings();
+  // Only networks with a real URL set in Admin → Settings are shown.
+  const socials = [
+    { Icon: InstagramIcon, href: settings.social.instagram, label: "Instagram" },
+    { Icon: FacebookIcon, href: settings.social.facebook, label: "Facebook" },
+    { Icon: LinkedinIcon, href: settings.social.linkedin, label: "LinkedIn" },
+    { Icon: YoutubeIcon, href: settings.social.youtube, label: "YouTube" },
+  ].filter((s) => Boolean(s.href));
   return (
     <footer className="grain relative overflow-hidden bg-navy-950 text-white/70">
       <Container className="relative py-20 lg:py-24">
@@ -33,18 +35,18 @@ export function Footer() {
             <ul className="mt-8 flex flex-col gap-3 text-sm">
               <li className="flex items-center gap-3">
                 <MapPin className="size-4 text-gold-400" aria-hidden />
-                {siteConfig.location.address}
+                {settings.address}
               </li>
               <li className="flex items-center gap-3">
                 <Mail className="size-4 text-gold-400" aria-hidden />
-                <a href={`mailto:${siteConfig.contact.email}`} className="link-underline">
-                  {siteConfig.contact.email}
+                <a href={`mailto:${settings.email}`} className="link-underline">
+                  {settings.email}
                 </a>
               </li>
               <li className="flex items-center gap-3">
                 <Phone className="size-4 text-gold-400" aria-hidden />
-                <a href={`tel:${siteConfig.contact.phone}`} className="link-underline">
-                  {siteConfig.contact.phone}
+                <a href={`tel:${settings.phone}`} className="link-underline">
+                  {settings.phone}
                 </a>
               </li>
             </ul>

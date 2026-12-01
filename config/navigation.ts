@@ -81,12 +81,8 @@ export const mainNav: NavItem[] = [
           { label: "Departments", href: "/academics/departments" },
           { label: "Learning Philosophy", href: "/academics/philosophy" },
           { label: "Assessment", href: "/academics/assessment" },
-          { label: "Academic Calendar", href: "/academics/calendar" },
-          {
-            label: "Coding Academy",
-            href: "https://coding.nga.ac.rw",
-            external: true,
-          },
+          { label: "Academic Calendar", href: "/resources/calendar" },
+          { label: "Coding Academy", href: "/codingacademy" },
         ],
       },
     ],
@@ -220,6 +216,14 @@ export const mainNav: NavItem[] = [
         ],
       },
     ],
+    featured: {
+      label: "For families",
+      title: "Term dates & key documents",
+      description:
+        "The school calendar, forms, policies and downloads — all in one place.",
+      href: "/resources",
+      image: "/images/assets/asset19.jpeg",
+    },
   },
   {
     label: "News",
@@ -241,6 +245,14 @@ export const mainNav: NavItem[] = [
         ],
       },
     ],
+    featured: {
+      label: "In the national press",
+      title: "Rwanda's first private coding program",
+      description:
+        "How the NGA Coding Academy made headlines across Rwanda.",
+      href: "/news/press",
+      image: "/images/blog/blog1.png",
+    },
   },
   {
     label: "Contact",
@@ -264,7 +276,7 @@ export const footerNav: NavColumn[] = [
       { label: "Cambridge Curriculum", href: "/academics/cambridge" },
       { label: "Primary", href: "/academics/primary" },
       { label: "Secondary", href: "/academics/upper-secondary" },
-      { label: "Calendar", href: "/academics/calendar" },
+      { label: "Coding Academy", href: "/codingacademy" },
     ],
   },
   {

@@ -302,7 +302,11 @@
     );
   }
 
-  /* Subtle paper grain for hero/dark sections */
+  /* Subtle paper grain for hero/dark sections.
+     The SVG carries no intrinsic size, so without an explicit background-size
+     the browser rasterises feTurbulence across the whole section — millions of
+     pixels of fractal noise regenerated on every resize and repaint. Tiling a
+     single 200px patch is visually identical and costs ~1/40th as much. */
   .grain::before {
     content: "";
     position: absolute;
@@ -310,6 +314,8 @@
     pointer-events: none;
     opacity: 0.04;
     background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' /%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    background-size: 200px 200px;
+    background-repeat: repeat;
   }
 
   @keyframes marquee {

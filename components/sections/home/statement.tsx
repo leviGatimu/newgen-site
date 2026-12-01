@@ -25,8 +25,8 @@ export function Statement() {
               className="absolute -bottom-4 -left-4 h-full w-full rounded-[1.6rem] border border-gold-500/40"
             />
             <ImagePlate
-              src="/images/lab-main.jpg"
-              alt="New Generation Academy students in the classroom"
+              src="/images/showcase/student-demo.jpg"
+              alt="An NGA student demonstrating her project to a visiting guest"
               ratio="landscape"
               className="rounded-[1.6rem] shadow-lg ring-1 ring-border"
               label="Our students"

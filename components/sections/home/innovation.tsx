@@ -7,8 +7,8 @@ import { Button } from "@/components/ui/button";
 
 const gallery = [
   { src: "/images/nga/event-robotics.png", label: "In the innovation lab", span: "lg:col-span-2 lg:row-span-2" },
-  { src: "/images/assets/asset6.jpg", label: "Electronics", span: "" },
-  { src: "/images/assets/asset16.png", label: "Robotics teams", span: "" },
+  { src: "/images/showcase/drone-flight.jpg", label: "Drone demo", span: "" },
+  { src: "/images/showcase/3d-printing-team.jpg", label: "3D printing", span: "" },
   { src: "/images/assets/asset8.jpeg", label: "Showcasing projects", span: "lg:col-span-2" },
 ];
 

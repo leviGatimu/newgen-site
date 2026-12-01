@@ -5,9 +5,9 @@ import { Reveal } from "@/components/motion/reveal";
 import { whyFeatures } from "@/content/home";
 
 const whyImages = [
-  { src: "/images/assets/asset9.jpg", label: "In the classroom" },
-  { src: "/images/assets/asset3.jpg", label: "In the lab" },
-  { src: "/images/assets/asset5.jpg", label: "Our community" },
+  { src: "/images/showcase/coding-lab-visit.jpg", label: "In the classroom" },
+  { src: "/images/showcase/smart-city-model.jpg", label: "In the lab" },
+  { src: "/images/assets/asset22.jpg", label: "Our community" },
 ];
 
 export function Why() {

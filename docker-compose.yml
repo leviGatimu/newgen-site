@@ -1,0 +1,28 @@
+# Local Postgres for development.
+#   npm run db:up     start (detached)
+#   npm run db:down   stop, keep data
+#   npm run db:reset  stop and DELETE the volume
+#
+# Nothing here is production config — hosting will supply its own DATABASE_URL.
+services:
+  db:
+    image: postgres:17-alpine
+    container_name: nga-postgres
+    restart: unless-stopped
+    ports:
+      # Host 5433 keeps this clear of any Postgres already installed on 5432.
+      - "5433:5432"
+    environment:
+      POSTGRES_USER: nga
+      POSTGRES_PASSWORD: nga_local_dev
+      POSTGRES_DB: nga
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U nga -d nga"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  pgdata:

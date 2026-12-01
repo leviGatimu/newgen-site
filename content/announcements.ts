@@ -22,7 +22,7 @@ export const announcements: Announcement[] = [
     pinned: true,
     excerpt:
       "Limited seats available for the NGA Coding Academy — software programming & embedded systems, post O-Level, in Rugando, Kigali (50 seats).",
-    href: "https://coding.nga.ac.rw",
+    href: "/codingacademy",
   },
   {
     title: "Term dates reminder for the current academic year",

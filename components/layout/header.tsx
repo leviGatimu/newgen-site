@@ -15,11 +15,24 @@ export function Header() {
   const [activeMenu, setActiveMenu] = useState<string | null>(null);
   const [mobileOpen, setMobileOpen] = useState(false);
 
+  // Read scroll position once per frame, not once per event. Lenis emits a
+  // scroll event every rAF tick, so an unthrottled handler here does a layout
+  // read on every one of them.
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
-    onScroll();
+    let frame = 0;
+    const read = () => {
+      frame = 0;
+      setScrolled(window.scrollY > 24);
+    };
+    const onScroll = () => {
+      if (!frame) frame = requestAnimationFrame(read);
+    };
+    read();
     window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      if (frame) cancelAnimationFrame(frame);
+    };
   }, []);
 
   return (
@@ -27,9 +40,12 @@ export function Header() {
       <header
         onMouseLeave={() => setActiveMenu(null)}
         className={cn(
-          "fixed inset-x-0 top-0 z-40 transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]",
+          // Only colours transition. `transition-all` also animated
+          // backdrop-filter and box-shadow, which re-blur the full header
+          // width every frame for half a second at the top of every scroll.
+          "fixed inset-x-0 top-0 z-40 transition-colors duration-300 ease-[cubic-bezier(0.16,1,0.3,1)]",
           scrolled
-            ? "border-b border-white/10 bg-navy-900/90 shadow-lg backdrop-blur-xl"
+            ? "border-b border-white/10 bg-navy-900/95 shadow-lg backdrop-blur-md"
             : "border-b border-transparent bg-transparent",
         )}
       >

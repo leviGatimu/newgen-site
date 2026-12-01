@@ -1,9 +1,6 @@
-"use client";
-
-import { motion, useScroll, useTransform } from "framer-motion";
 import Image from "next/image";
-import { useRef } from "react";
 import { cn } from "@/lib/utils";
+import { ParallaxLayer } from "./parallax-layer";
 
 type Ratio = "square" | "portrait" | "landscape" | "wide" | "tall" | "auto";
 
@@ -59,16 +56,19 @@ export function ImagePlate({
   sizes = "(max-width: 768px) 100vw, 50vw",
   children,
 }: ImagePlateProps) {
-  const ref = useRef<HTMLDivElement>(null);
-  const { scrollYProgress } = useScroll({
-    target: ref,
-    offset: ["start end", "end start"],
-  });
-  const y = useTransform(scrollYProgress, [0, 1], ["-8%", "8%"]);
+  const image = src ? (
+    <Image
+      src={src}
+      alt={alt}
+      fill
+      priority={priority}
+      sizes={sizes}
+      className="object-cover"
+    />
+  ) : null;
 
   return (
     <div
-      ref={ref}
       className={cn(
         "relative isolate overflow-hidden bg-muted",
         rounded && "rounded-xl",
@@ -78,23 +78,13 @@ export function ImagePlate({
     >
       {src ? (
         <>
-          <motion.div
-            className="absolute inset-0"
-            style={parallax ? { y, scale: 1.12 } : undefined}
-          >
-            <Image
-              src={src}
-              alt={alt}
-              fill
-              priority={priority}
-              sizes={sizes}
-              className="object-cover"
-            />
-          </motion.div>
-          {/* Cohesion: faint brand tint + caption legibility */}
+          {parallax ? <ParallaxLayer>{image}</ParallaxLayer> : image}
+          {/* Cohesion: faint brand tint + caption legibility. Plain alpha
+              rather than a blend mode — `mix-blend-multiply` forces the
+              compositor to read back the layer beneath it on every frame. */}
           <div
             aria-hidden
-            className="pointer-events-none absolute inset-0 bg-navy-950/10 mix-blend-multiply"
+            className="pointer-events-none absolute inset-0 bg-navy-950/12"
           />
           {label && (
             <>
